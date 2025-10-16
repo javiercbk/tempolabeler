@@ -1,0 +1,56 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug tempolabeler",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/zig-out/bin/tempolabeler",
+            "args": [
+                "${workspaceFolder}/data/test.wav"
+            ],
+            "cwd": "${workspaceFolder}",
+        },
+        {
+            "name": "Debug Zig Test",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/zig-out/bin/test", // Adjust if your test binary is elsewhere
+            "args": ["--test-filter", "GrowableRecordingBuffer functionality"],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Debug tempolabeler (Odin)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/debug/tempolabeler", // Adjust to your Odin binary path
+            "args": [
+                // "${workspaceFolder}/data/test.wav"
+            ],
+            "cwd": "${workspaceFolder}",
+            // "preLaunchTask": "build" // Assumes a build task for Odin in tasks.json
+        },
+        {
+            "name": "Debug tempolabeler pipewire debug(Odin)",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceFolder}/debug/tempolabeler", // Adjust to your Odin binary path
+            "env": {
+                "LD_PRELOAD": "/home/javito/workspace/pipewire/build/src/pipewire/libpipewire-0.3.so",
+                "SPA_PLUGIN_DIR": "/home/javito/workspace/pipewire/build/spa/plugins",
+                "PIPEWIRE_CONFIG_DIR": "/usr/share/pipewire",
+                "PIPEWIRE_MODULE_DIR": "/home/javito/workspace/pipewire/build/src/modules",
+                "PIPEWIRE_DEBUG": "1",
+                "PIPEWIRE_LOG_LEVEL": "5"
+            },
+            "args": [
+                // "${workspaceFolder}/data/test.wav"
+            ],
+            "cwd": "${workspaceFolder}",
+            // "preLaunchTask": "build" // Assumes a build task for Odin in tasks.json
+        },
+    ]
+}
